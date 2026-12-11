@@ -107,8 +107,10 @@ describe('Lab 5 HW1 — RecoilTelemetryHud, IntersectionObserver ReelCard & Deri
       value: pauseMock,
     });
 
+    const firstReel = SAMPLE_REELS[0];
+    if (!firstReel) throw new Error('Expected sample reel');
     const { unmount } = render(
-      <ReelCard reel={SAMPLE_REELS[0]!} onEndorse={vi.fn()} endorsed={false} />
+      <ReelCard reel={firstReel} onEndorse={vi.fn()} endorsed={false} />
     );
 
     expect(observeMock).toHaveBeenCalledTimes(1);
