@@ -21,4 +21,9 @@
 - **Verified Fix:** Pure CSS `@keyframes marquee` using GPU-composited `translate3d` plus `@media (prefers-reduced-motion: reduce)` disabling motion.
 
 ## Part B — Implementation & Verification Failures
-*(Populated during P2–P5)*
+
+### HW1-B1 — Strict ESLint `@typescript-eslint/no-non-null-assertion` in test fixture indexing
+- **Prompt / Context:** Running `npm run lint` under `tseslint.configs.strict` with `noUncheckedIndexedAccess: true`.
+- **Faulty Output:** `TelemetryReels.test.tsx:111` used `SAMPLE_REELS[0]!` non-null assertion.
+- **Root Cause:** Under `noUncheckedIndexedAccess`, array indexing returns `T | undefined`, and strict ESLint forbids `!` non-null assertions.
+- **Verified Fix:** Guarded with explicit runtime check (`const firstReel = SAMPLE_REELS[0]; if (!firstReel) throw new Error(...);`). `npm run lint` passed with 0 errors.
